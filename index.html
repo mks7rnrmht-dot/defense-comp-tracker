@@ -70,6 +70,16 @@
     color: var(--accent-dark); text-decoration: none;
   }
   .back-to-top-link:hover { text-decoration: underline; }
+  .portal-link {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 12px 0;
+    color: var(--accent-dark);
+    font-size: 14px;
+    text-underline-offset: 3px;
+  }
+  .portal-link:hover { text-decoration-thickness: 2px; }
   /* 常時表示の「上に戻る」。ページ本体(max-width:1080px)の外側、右の余白部分に
      目次のように据え置く。画面が狭く余白が無い時は右下に寄せて画面内に収める */
   .back-to-top-fab {
@@ -354,6 +364,9 @@
     <div id="historyTable"></div>
     <a href="#entry" class="back-to-top-link">↑ 入力欄まで戻る</a>
   </section>
+  <a class="portal-link" href="https://kivotact.com/" target="_blank" rel="noopener" aria-label="Kivotact ツール一覧（新しいタブで開く）">
+    Kivotact ツール一覧 <span aria-hidden="true">↗</span>
+  </a>
 </main>
 
 <a href="#top" class="back-to-top-fab" title="上に戻る" aria-label="上に戻る">↑</a>
