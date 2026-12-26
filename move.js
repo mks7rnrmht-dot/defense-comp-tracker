@@ -65,6 +65,19 @@ window.kivotactMoving = (() => {
     }
   }
 
+  function summarize(data) {
+    try {
+      validate(data)
+      const records = JSON.parse(data.defenseCompRecords ?? '[]')
+      const teams = JSON.parse(data.defenseCompMyTeams ?? '{}')
+      // 未入力の枠も空文字で保存されるため、名前のある枠だけを数える。
+      const count = (team = []) => team.filter(name => typeof name === 'string' && name.trim()).length
+      return '対戦履歴 ' + records.length + '件 ・ 攻撃 ' + count(teams.attack) + '人 ・ 防衛 ' + count(teams.defense) + '人'
+    } catch {
+      return '保存内容を表示できません'
+    }
+  }
+
   function screen(title, text, actions = []) {
     document.title = title + ' | ' + tool
     const main = document.createElement('main')
@@ -80,12 +93,18 @@ window.kivotactMoving = (() => {
     info.style.cssText = 'white-space:pre-line;overflow-wrap:anywhere;margin:0 0 18px'
     info.textContent = text
     main.append(label, heading, info)
-    for (const [name, action] of actions) {
+    for (const [name, action, detail] of actions) {
       const button = document.createElement('button')
       button.type = 'button'
       button.textContent = name
       button.style.cssText = 'display:block;width:100%;padding:12px 8px;border:0;margin-top:10px;cursor:pointer;border-radius:8px;font:600 15px/1.5 system-ui,sans-serif;' +
         (main.querySelector('button') ? 'background:#e8f3fc;color:#145384' : 'background:#126aa5;color:white')
+      if (detail) {
+        const summary = document.createElement('span')
+        summary.style.cssText = 'display:block;margin-top:4px;font:400 13px/1.6 system-ui,sans-serif'
+        summary.textContent = detail
+        button.append(summary)
+      }
       button.onclick = action
       main.append(button)
     }
@@ -97,7 +116,7 @@ window.kivotactMoving = (() => {
   const retry = () => location.reload()
 
   function offer(data) {
-    const actions = [['新しいタブに引き継ぐ', send], ['今回は旧URLで使う', stay], ['引き継がずに新URLを開く', enter]]
+    const actions = [['以前のデータを引き継ぐ（別タブで開く）', send, summarize(data)], ['今回は旧URLで使う', stay], ['引き継がずに新URLを開く', enter]]
     function send() {
       const popup = window.open(current + '/?kivoMove=receive', '_blank')
       if (!popup) {
@@ -184,9 +203,9 @@ window.kivotactMoving = (() => {
           screen('前回の控えが残っています', '新URLの内容を保護するため、引き継ぎを中止しました。先に前回の控えを確認してください。', [['控えを確認する', () => location.replace('/?kivoMove=manage')]])
           return
         }
-        screen('新URLにもデータがあります', '統合は行いません。引き継ぐと、新URLのデータをこのブラウザに退避して旧URLの内容に切り替えます。「データの引き継ぎ」から元に戻せます。', [
-          ['新URLのデータをそのまま使う', () => { reply('cancel'); enter() }],
-          ['控えを残して旧URLの内容に切り替える', save],
+        screen('使うデータを選択', '以前の対戦履歴や編成で続けるには「以前のデータを引き継ぐ」を選んでください。新URLのデータはこのブラウザに控えとして残り、あとで元に戻せます。\n\nどちらを選んでも旧URLのデータは残ります。新旧のデータは統合されません。', [
+          ['以前のデータを引き継ぐ', save, summarize(data)],
+          ['引き継がずに新URLのデータを使う', () => { reply('cancel'); enter() }, summarize(previous)],
         ])
       } catch { fail() }
     }
