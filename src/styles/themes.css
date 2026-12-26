@@ -1,0 +1,98 @@
+@import "./gameFonts.css";
+@import "./gameFontsJp.css";
+
+/* =========================================================
+   デザイントークン（ba-timeline 統一ダーク）
+   ba-timeline/src/index.css のトークンと揃えた単一テーマ定義。
+   ========================================================= */
+:root {
+  --font-ui: "BA Tool Latin", "BA Tool Sans JP", "BA Tool Gothic", "Noto Sans JP", sans-serif;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --transition: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bg-page: #070d1a;
+  --bg-canvas:
+    radial-gradient(1100px 500px at 12% -10%, rgba(56, 189, 248, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 95% 0%, rgba(99, 102, 241, 0.09), transparent 55%),
+    linear-gradient(to bottom, #0a1424 0%, #070d1a 45%, #050a14 100%);
+
+  --header-bg: rgba(7, 13, 26, 0.88);
+  --header-border: rgba(148, 184, 255, 0.14);
+  --header-ink: #eef4ff;
+  --header-muted: #9fb0c9;
+  --header-badge-bg: rgba(56, 189, 248, 0.14);
+  --header-badge-ink: #7dd3fc;
+
+  --surface-card: #0c1526;
+  --surface-subtle: rgba(148, 184, 255, 0.05);
+  --surface-hover: rgba(148, 184, 255, 0.10);
+  --surface-sunken: #070e1c;
+  --surface-modal: #0c1424;
+
+  --border: rgba(148, 184, 255, 0.15);
+  --border-strong: rgba(148, 184, 255, 0.30);
+  --divider: rgba(148, 184, 255, 0.08);
+
+  --text-primary: #eef4ff;
+  --text-secondary: #a8b9d2;
+  --text-muted: #7b8fa8;
+  --text-on-accent: #04121f;
+
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-dim: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.40);
+  --accent-ink: #7dd3fc;
+
+  --striker: #f87171;
+  --striker-bg: rgba(248, 113, 113, 0.10);
+  --striker-border: rgba(248, 113, 113, 0.40);
+
+  --special: #93a0fa;
+  --special-bg: rgba(129, 140, 248, 0.12);
+  --special-border: rgba(129, 140, 248, 0.42);
+
+  --win: #fcd34d;
+  --win-bg: rgba(251, 191, 36, 0.15);
+  --win-border: rgba(251, 191, 36, 0.42);
+  --win-solid: #f59e0b;
+
+  --lose: #93c5fd;
+  --lose-bg: rgba(96, 165, 250, 0.15);
+  --lose-border: rgba(96, 165, 250, 0.42);
+  --lose-solid: #3b82f6;
+
+  --danger: #fca5a5;
+  --danger-bg: rgba(248, 113, 113, 0.12);
+  --danger-border: rgba(248, 113, 113, 0.36);
+
+  --good: #86efac;
+  --good-bg: rgba(74, 222, 128, 0.12);
+  --good-border: rgba(74, 222, 128, 0.38);
+
+  --edit-bg: rgba(56, 189, 248, 0.12);
+  --edit-border: rgba(56, 189, 248, 0.45);
+  --edit-ink: #7dd3fc;
+
+  --bar-track: rgba(148, 184, 255, 0.10);
+  --bar-fill: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  --bar-fill-my: linear-gradient(90deg, #6366f1, #818cf8);
+
+  --card-shadow: none;
+  --modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --overlay-bg: rgba(2, 6, 14, 0.72);
+
+  --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.32);
+  --selection-bg: rgba(56, 189, 248, 0.30);
+  --selection-ink: #f8fbff;
+  --scroll-thumb: rgba(148, 184, 255, 0.24);
+  --scroll-thumb-hover: rgba(148, 184, 255, 0.38);
+}
+
+/* public/move.js のライト移行画面（.appShell 未描画）へ dark が漏れないよう限定する */
+:root:has(.appShell) {
+  color-scheme: dark;
+}
