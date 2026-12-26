@@ -188,15 +188,6 @@ export default function EntryForm({
 
       <div className="entryTeamsGrid" data-tour="entry-teams">
         <TeamSlotsBox
-          title={`相手の編成（${modeConfig.title}）`}
-          hint="枠をクリックして生徒を選択"
-          labels={oppLabels}
-          slots={oppSlots}
-          getCharInfo={getCharInfo}
-          onOpenSlot={(idx) => onOpenPicker('opp', idx)}
-          onClearSlot={(idx) => onClearSlot('opp', idx)}
-        />
-        <TeamSlotsBox
           title={modeConfig.myTitle}
           hint={editingId ? '編集中は既定値を上書きしません' : '入力すると次回へ自動引き継ぎ'}
           action={onOpenPresets ? (
@@ -214,6 +205,15 @@ export default function EntryForm({
           getCharInfo={getCharInfo}
           onOpenSlot={(idx) => onOpenPicker('my', idx)}
           onClearSlot={(idx) => onClearSlot('my', idx)}
+        />
+        <TeamSlotsBox
+          title={`相手の編成（${modeConfig.title}）`}
+          hint="枠をクリックして生徒を選択"
+          labels={oppLabels}
+          slots={oppSlots}
+          getCharInfo={getCharInfo}
+          onOpenSlot={(idx) => onOpenPicker('opp', idx)}
+          onClearSlot={(idx) => onClearSlot('opp', idx)}
         />
       </div>
 

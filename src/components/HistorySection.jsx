@@ -230,7 +230,7 @@ export default function HistorySection({
                   <th style={{ width: '92px' }}>日時</th>
                   <th style={{ width: '116px' }}>相手</th>
                   <th style={{ width: '84px' }}>結果</th>
-                  <th style={{ width: '310px' }}>相手の編成 / 自分の編成</th>
+                  <th style={{ width: '310px' }}>自分の編成 / 相手の編成</th>
                   <th>備考（ダブルクリックで編集）</th>
                   <th style={{ width: '164px' }} />
                 </tr>
@@ -254,8 +254,8 @@ export default function HistorySection({
                       </td>
                       <td><ResultPill result={rec.defenseResult} onClick={() => onCycleResult(rec.id)} /></td>
                       <td>
-                        <TeamLine label="相手" slots={rec.characters} getCharInfo={getCharInfo} />
                         <TeamLine label="自分" slots={rec.myCharacters} getCharInfo={getCharInfo} />
+                        <TeamLine label="相手" slots={rec.characters} getCharInfo={getCharInfo} />
                       </td>
                       <td className="noteCell" onDoubleClick={() => beginNoteEdit(rec)}>
                         {isNoteOpen ? (
@@ -312,8 +312,8 @@ export default function HistorySection({
                     </button>
                     <span className="hCard__date">{formatDate(rec.savedAt)}</span>
                   </div>
-                  <TeamLine label="相手" slots={rec.characters} getCharInfo={getCharInfo} compact />
                   <TeamLine label="自分" slots={rec.myCharacters} getCharInfo={getCharInfo} compact />
+                  <TeamLine label="相手" slots={rec.characters} getCharInfo={getCharInfo} compact />
                   {isNoteOpen ? (
                     <div className="hCard__noteEditor">
                       <textarea

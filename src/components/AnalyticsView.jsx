@@ -557,23 +557,8 @@ export default function AnalyticsView({
         </div>
       </div>
 
-      {/* 使用キャラ（相手・自分） */}
+      {/* 使用キャラ（自分・相手） */}
       <div id="sec-chars" className="analyticsGrid2 jumpTarget">
-        <CharacterStatsPanel
-          title={`相手の採用キャラ（${modeConfig.title}）`}
-          rows={oppCharStats}
-          roleFilter={oppRoleFilter}
-          onRoleFilterChange={setOppRoleFilter}
-          sortBy={oppSortBy}
-          onSortByChange={setOppSortBy}
-          sortId="opp-char-sort"
-          getCharInfo={getCharInfo}
-          total={records.length}
-          isMySide={false}
-          onPickCharacter={handlePickCharacter}
-          winRateLabel="相手時勝率"
-          winRateTitle="相手がこの生徒を採用した試合での自分の勝率"
-        />
         <CharacterStatsPanel
           title={`自分の使用キャラ（${modeConfig.myTitle}）`}
           rows={myCharStats}
@@ -588,6 +573,21 @@ export default function AnalyticsView({
           onPickCharacter={handlePickCharacter}
           winRateLabel="採用時勝率"
           winRateTitle="自分がこの生徒を採用した試合での勝率"
+        />
+        <CharacterStatsPanel
+          title={`相手の採用キャラ（${modeConfig.title}）`}
+          rows={oppCharStats}
+          roleFilter={oppRoleFilter}
+          onRoleFilterChange={setOppRoleFilter}
+          sortBy={oppSortBy}
+          onSortByChange={setOppSortBy}
+          sortId="opp-char-sort"
+          getCharInfo={getCharInfo}
+          total={records.length}
+          isMySide={false}
+          onPickCharacter={handlePickCharacter}
+          winRateLabel="相手時勝率"
+          winRateTitle="相手がこの生徒を採用した試合での自分の勝率"
         />
       </div>
 
