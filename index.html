@@ -13,15 +13,16 @@
 <meta property="og:site_name" content="戦術対抗戦 編成記録ツール">
 <meta property="og:title" content="戦術対抗戦 編成記録ツール">
 <meta property="og:description" content="卓の防衛・攻撃編成をデータ化し傾向を調べ、勝利を掴み取る。">
-<meta property="og:url" content="https://defense-comp-tracker.vercel.app/">
-<meta property="og:image" content="https://defense-comp-tracker.vercel.app/ogp.png">
+<link rel="canonical" href="https://defence-tracker.kivotact.com/">
+<meta property="og:url" content="https://defence-tracker.kivotact.com/">
+<meta property="og:image" content="https://defence-tracker.kivotact.com/ogp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="戦術対抗戦 編成記録ツール">
 <meta name="twitter:description" content="卓の防衛・攻撃編成をデータ化し傾向を調べ、勝利を掴み取る。">
-<meta name="twitter:image" content="https://defense-comp-tracker.vercel.app/ogp.png">
+<meta name="twitter:image" content="https://defence-tracker.kivotact.com/ogp.png">
 <style>
   :root {
     --accent: #2b8fd9;
@@ -70,6 +71,7 @@
     color: var(--accent-dark); text-decoration: none;
   }
   .back-to-top-link:hover { text-decoration: underline; }
+  #move-link:not([hidden]) { display: inline-block; margin-bottom: 10px; color: var(--accent-dark); font-size: 14px; }
   .portal-link {
     display: block;
     width: fit-content;
@@ -305,8 +307,9 @@
 
   <section>
     <h2>データのバックアップ</h2>
+    <a href="/?kivoMove=manage" id="move-link" hidden>旧URLからのデータの引き継ぎ</a>
     <p class="counts" style="margin:0 0 10px;">
-      データはこのブラウザ内(localStorage)にのみ保存されます。他の端末・ブラウザには引き継がれないので、
+      データはこのブラウザ内(localStorage)にのみ保存されます。移行時の控えは「データの引き継ぎ」から別途削除できます。他の端末・ブラウザには引き継がれないので、
       機種変更やブラウザデータ消去の前に「エクスポート」でバックアップを取ってください。
     </p>
     <div class="formrow">
@@ -371,12 +374,17 @@
 
 <a href="#top" class="back-to-top-fab" title="上に戻る" aria-label="上に戻る">↑</a>
 
+<script src="./move.js"></script>
 <script>
 "use strict";
+if (!window.kivotactMoving) {
+if (location.origin === 'https://defence-tracker.kivotact.com') {
+  document.getElementById('move-link').hidden = false;
+}
 
 const STORAGE_KEY = 'defenseCompRecords'; // ブラウザのlocalStorageに保存(サーバー無しのVercel静的配信のため)
 const MY_TEAMS_KEY = 'defenseCompMyTeams'; // 自分側の「今使っている編成」の既定値(入力補助用)
-const CHAR_SOURCE_URL = 'https://ba-timeline.vercel.app/characters.json'; // ba-timelineのキャラ一覧をブラウザから直接fetch(CORS許可済み)
+const CHAR_SOURCE_URL = 'https://ba-timeline.kivotact.com/characters.json'; // ba-timelineのキャラ一覧をブラウザから直接fetch(CORS許可済み)
 
 // 攻撃編成と防衛編成は対戦の両面としてセットで記録する。
 // モードは「相手がどちらの編成を使っているか」を選ぶと、自分側は自動的にもう片方になる。
@@ -1193,7 +1201,7 @@ async function importRecords(file) {
       characters: r.characters.map((c) => String(c).trim()).filter(Boolean),
       myCharacters: Array.isArray(r.myCharacters) ? r.myCharacters.map((c) => String(c).trim()).filter(Boolean) : [],
       notes: String(r.notes || '').trim(),
-しよ    });
+    });
     added++;
   }
   saveRecords(records);
@@ -1243,6 +1251,7 @@ document.querySelector('.back-to-top-fab').addEventListener('click', (e) => {
 myTeamDefaults = loadMyTeamDefaults();
 setMode('oppAttack');
 refresh();
+}
 </script>
 </body>
 </html>
