@@ -81,8 +81,9 @@ window.kivotactMoving = (() => {
   function screen(title, text, actions = []) {
     document.title = title + ' | ' + tool
     const main = document.createElement('main')
-    main.style.cssText = 'max-width:520px;margin:10vh auto;padding:28px 24px;background:#fff;color:#193657;font:15px/1.85 system-ui,sans-serif;border-radius:16px;box-shadow:0 10px 42px #16365414'
-    document.body.style.cssText = 'margin:0;padding:0 14px;background:#eff6fc;display:block;overflow:auto;height:auto'
+    main.style.cssText = 'box-sizing:border-box;width:100%;max-width:520px;margin:auto;padding:28px 24px;background:#fff;color:#193657;font:15px/1.85 system-ui,sans-serif;border-radius:16px;box-shadow:0 10px 42px #16365414'
+    document.body.style.cssText = 'margin:0;padding:16px 14px;background:#eff6fc;display:flex;flex-direction:column;box-sizing:border-box;min-height:100vh;min-height:100dvh;height:auto'
+    document.documentElement.style.background = document.body.style.background
     const label = document.createElement('strong')
     label.textContent = tool
     label.style.color = '#126aa5'
